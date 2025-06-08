@@ -21,7 +21,7 @@ class StatelessClientProvider implements ClientProviderInterface
 
     public function retrieveByToken($identifier, string $token): ?AuthenticatableInterface
     {
-        return new Client($identifier);
+        return new Client(['id' => $identifier]);
     }
 
     public function updateRememberToken(AuthenticatableInterface $user, string $token): void

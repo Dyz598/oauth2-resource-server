@@ -7,8 +7,8 @@ namespace Menumbing\OAuth2\ResourceServer\Provider\User;
 use BadMethodCallException;
 use HyperfExtension\Auth\Contracts\AuthenticatableInterface;
 use HyperfExtension\Auth\Contracts\UserProviderInterface;
-use HyperfExtension\Auth\GenericUser;
 use Menumbing\OAuth2\ResourceServer\Client\OAuthServerClient;
+use Menumbing\OAuth2\ResourceServer\Contract\User;
 
 /**
  * @author  Aldi Arief <aldiarief598@gmail.com>
@@ -26,7 +26,7 @@ class ApiUserProvider implements UserProviderInterface
 
     public function retrieveByToken($identifier, string $token): ?AuthenticatableInterface
     {
-        return new GenericUser(
+        return new User(
             $this->client->userInfo($token)
         );
     }
